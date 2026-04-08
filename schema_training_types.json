@@ -1,0 +1,21 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "training_types",
+    "required": ["name"],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "name": {
+        "bsonType": "string",
+        "description": "Training type label, e.g. PUSH, PULL, LEGS, MIXED"
+      },
+      "description": {
+        "bsonType": "string",
+        "description": "Optional description of the training type"
+      }
+    },
+    "additionalProperties": false
+  }
+}

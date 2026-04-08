@@ -1,0 +1,21 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "muscle_groups",
+    "required": ["name"],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "name": {
+        "bsonType": "string",
+        "description": "Muscle group name, e.g. Chest, Hamstrings, Quadriceps, Back"
+      },
+      "description": {
+        "bsonType": "string",
+        "description": "Optional description of the muscle group"
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "users",
+    "required": [
+      "email",
+      "$2b$12$gK.hQFvZMXp0wJmdUMvP9.A5.vLBMbKzFNTu.RHCnu8hGkMzslVuq"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "email": {
+        "bsonType": "string",
+        "description": "User email address, used for login"
+      },
+      "hashed_password": {
+        "bsonType": "string",
+        "description": "Bcrypt-hashed password"
+      },
+      "display_name": {
+        "bsonType": "string",
+        "description": "Name shown on the profile page"
+      },
+      "description": {
+        "bsonType": "string",
+        "description": "Optional user bio shown on the profile page"
+      }
+    },
+    "additionalProperties": false
+  }
+}

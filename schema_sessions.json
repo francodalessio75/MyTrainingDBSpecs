@@ -1,0 +1,88 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "sessions",
+    "required": ["date", "name", "work_units"],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "date": {
+        "bsonType": "date",
+        "description": "Session date"
+      },
+      "name": {
+        "bsonType": "string",
+        "description": "Session name"
+      },
+      "work_units": {
+        "bsonType": "array",
+        "minItems": 1,
+        "description": "One or more work units in this session",
+        "items": {
+          "bsonType": "object",
+          "required": ["type", "executed_sets"],
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "type": {
+              "bsonType": "objectId",
+              "description": "Reference to training_types collection"
+            },
+            "executed_sets": {
+              "bsonType": "array",
+              "minItems": 1,
+              "description": "One or more executed sets in this work unit",
+              "items": {
+                "bsonType": "object",
+                "required": ["exercise", "load", "repetitions"],
+                "properties": {
+                  "_id": {
+                    "bsonType": "objectId"
+                  },
+                  "exercise": {
+                    "bsonType": "objectId",
+                    "description": "Reference to exercises collection"
+                  },
+                  "load": {
+                    "bsonType": "number",
+                    "description": "Raw load value. total_load = load × repetitions, computed at read time"
+                  },
+                  "load_description": {
+                    "bsonType": "string",
+                    "description": "Execution detail, e.g. 80kg barbell paused at bottom"
+                  },
+                  "repetitions": {
+                    "bsonType": "int",
+                    "minimum": 1
+                  },
+                  "notes": {
+                    "bsonType": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "total_load_description": {
+              "bsonType": "string",
+              "description": "User-written load summary for this work unit"
+            },
+            "notes": {
+              "bsonType": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "total_load_description": {
+        "bsonType": "string",
+        "description": "User-written load summary for the whole session"
+      },
+      "notes": {
+        "bsonType": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

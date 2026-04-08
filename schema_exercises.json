@@ -1,0 +1,36 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "exercises",
+    "required": ["name", "type", "muscle_group"],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "name": {
+        "bsonType": "string",
+        "description": "Exercise name"
+      },
+      "type": {
+        "bsonType": "objectId",
+        "description": "Reference to training_types collection"
+      },
+      "muscle_group": {
+        "bsonType": "objectId",
+        "description": "Reference to muscle_groups collection"
+      },
+      "execution_description": {
+        "bsonType": "string",
+        "description": "How to perform the exercise"
+      },
+      "load_description": {
+        "bsonType": "string",
+        "description": "How to evaluate a single unit of load, e.g. kg on barbell"
+      },
+      "notes": {
+        "bsonType": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

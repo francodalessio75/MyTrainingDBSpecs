@@ -1,0 +1,16 @@
+use training_db
+
+db.muscle_groups.deleteMany({})
+
+db.muscle_groups.insertMany([
+  { name: "Chest",       description: "Pectoral muscles — upper, middle, and lower chest." },
+  { name: "Back",        description: "Latissimus dorsi, traps, rhomboids, and erector spinae." },
+  { name: "Shoulders",   description: "Deltoids — front, lateral, and rear heads." },
+  { name: "Biceps",      description: "Biceps brachii and brachialis." },
+  { name: "Triceps",     description: "Triceps brachii — all three heads." },
+  { name: "Quadriceps",  description: "Front of the thigh — four quad muscles." },
+  { name: "Hamstrings",  description: "Rear of the thigh — biceps femoris, semitendinosus, semimembranosus." },
+  { name: "Glutes",      description: "Gluteus maximus, medius, and minimus." },
+  { name: "Calves",      description: "Gastrocnemius and soleus." },
+  { name: "Core",        description: "Abs, obliques, and transverse abdominis." }
+])
